@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop - SimpleShop</title>
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Marketplace Products</h1>
+        <p>Browse approved products available from sellers.</p>
+      </div>
+
+      <form id="filter-form" class="toolbar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search products (e.g. headphones)..."
+        />
+        <select id="category-select">
+          <option value="">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="clothing">Clothing</option>
+          <option value="books">Books</option>
+          <option value="home">Home</option>
+        </select>
+        <select id="sort-select">
+          <option value="">Sort by Price</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" id="reset-filters-btn" class="btn">Reset</button>
+      </form>
+
+      <div id="shop-message"></div>
+      <div id="product-grid" class="product-grid"></div>
+    </main>
+
+    <div id="payment-modal" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+        <div class="modal-header">
+          <h2 id="payment-modal-title">Confirm Purchase (Mock Payment)</h2>
+          <button type="button" id="close-payment-btn" class="btn btn-sm">Close</button>
+        </div>
+
+        <form id="payment-form">
+          <p style="margin-bottom: 10px">
+            <strong>Product:</strong> <span id="modal-product-title"></span>
+          </p>
+          <p style="margin-bottom: 12px">
+            <strong>Unit Price:</strong> <span id="modal-unit-price"></span>
+            (Available: <span id="modal-stock"></span>)
+          </p>
+
+          <div class="form-group">
+            <label for="order-quantity">Quantity</label>
+            <input type="number" id="order-quantity" min="1" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="payment-method">Payment Method</label>
+            <select id="payment-method" required>
+              <option value="card">Mock Credit / Debit Card</option>
+              <option value="cod">Cash on Delivery</option>
+            </select>
+          </div>
+
+          <p style="font-size: 16px; margin-top: 8px">
+            <strong>Total Amount:</strong> <span id="modal-total-amount"></span>
+          </p>
+
+          <div class="modal-actions">
+            <button type="button" id="cancel-payment-btn" class="btn">Cancel</button>
+            <button type="submit" class="btn btn-success">Confirm Payment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <div>
+          <img class="product-img" src="" alt="" />
+          <div class="product-title"></div>
+          <div class="product-category"></div>
+          <p class="product-desc"></p>
+        </div>
+        <div>
+          <div class="product-meta">
+            <span class="product-price"></span>
+            <span class="product-stock"></span>
+          </div>
+          <button type="button" class="btn btn-primary buy-btn" style="width: 100%"></button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="src/js/pages/shop.js"></script>
+  </body>
+</html>
