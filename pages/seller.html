@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Products - SimpleShop</title>
+    <link rel="stylesheet" href="../src/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Seller Dashboard</h1>
+        <p>List new products, update stock or details, and inspect product orders.</p>
+      </div>
+
+      <div id="seller-message"></div>
+
+      <section class="card">
+        <h2>Add New Product</h2>
+        <form id="add-product-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-title">Title</label>
+              <input type="text" id="prod-title" required placeholder="e.g. Wireless Mouse" />
+            </div>
+
+            <div class="form-group">
+              <label for="prod-category">Category</label>
+              <select id="prod-category" required>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+                <option value="books">Books</option>
+                <option value="home">Home</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-description">Description</label>
+            <textarea id="prod-description" rows="2" required placeholder="Product details..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-price">Price ($)</label>
+              <input type="number" id="prod-price" min="0.01" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="prod-stock">Stock</label>
+              <input type="number" id="prod-stock" min="0" step="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="prod-image">Product Image</label>
+              <input type="file" id="prod-image" accept="image/*" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Product</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>My Listed Products</h2>
+        <div id="my-products-container" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <div id="edit-modal" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal-header">
+          <h2 id="edit-modal-title">Edit Product</h2>
+          <button type="button" id="close-edit-btn" class="btn btn-sm">Close</button>
+        </div>
+        <form id="edit-product-form">
+          <input type="hidden" id="edit-prod-id" />
+
+          <div class="form-group">
+            <label for="edit-prod-title">Title</label>
+            <input type="text" id="edit-prod-title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-prod-category">Category</label>
+            <select id="edit-prod-category" required>
+              <option value="electronics">Electronics</option>
+              <option value="clothing">Clothing</option>
+              <option value="books">Books</option>
+              <option value="home">Home</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-prod-description">Description</label>
+            <textarea id="edit-prod-description" rows="2" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-prod-price">Price ($)</label>
+              <input type="number" id="edit-prod-price" min="0.01" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-prod-stock">Stock</label>
+              <input type="number" id="edit-prod-stock" min="0" step="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-prod-image">Replace Image (Optional)</label>
+            <input type="file" id="edit-prod-image" accept="image/*" />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="cancel-edit-btn" class="btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="insights-modal" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="insights-modal-title">
+        <div class="modal-header">
+          <h2 id="insights-modal-title">Product Insights</h2>
+          <button type="button" id="close-insights-btn" class="btn btn-sm">Close</button>
+        </div>
+        <div id="insights-content"></div>
+        <div class="modal-actions">
+          <button type="button" id="done-insights-btn" class="btn btn-primary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../src/js/pages/seller.js"></script>
+  </body>
+</html>
