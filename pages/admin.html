@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - SimpleShop</title>
+    <link rel="stylesheet" href="../src/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage registered users, moderate product listings, and view all orders.</p>
+      </div>
+
+      <div id="admin-message"></div>
+
+      <div class="stats-row" id="admin-stats"></div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="users">Users</button>
+        <button type="button" class="tab-btn" data-tab="products">Products</button>
+        <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+      </div>
+
+      <section id="panel-users" class="card">
+        <h2>Registered Users</h2>
+        <div id="users-table-wrap" class="table-wrap"></div>
+      </section>
+
+      <section id="panel-products" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+          <h2 style="margin: 0">Product Moderation</h2>
+          <select id="admin-product-filter" style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px;">
+            <option value="all">All Products</option>
+            <option value="pending">Pending Approval</option>
+            <option value="approved">Approved Only</option>
+          </select>
+        </div>
+        <div id="products-table-wrap" class="table-wrap"></div>
+      </section>
+
+      <section id="panel-orders" class="card hidden">
+        <h2>All Platform Orders</h2>
+        <div id="orders-table-wrap" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <script type="module" src="../src/js/pages/admin.js"></script>
+  </body>
+</html>
