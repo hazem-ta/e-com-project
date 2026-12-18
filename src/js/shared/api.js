@@ -1,4 +1,8 @@
-const API_BASE = "http://127.0.0.1:3001";
+const isSeparateLocalDev =
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
+  window.location.port !== "3001";
+
+const API_BASE = isSeparateLocalDev ? "http://127.0.0.1:3001" : "";
 
 export async function apiFetch(url, options = {}) {
   const token = localStorage.getItem("ecom_token");

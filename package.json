@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Full stack eCommerce platform using HTML5, CSS3, ES6+ JavaScript, JSON Server, and JSON Server Auth",
   "scripts": {
+    "start": "node server.js",
     "server": "json-server-auth db.json --host 127.0.0.1 --port 3001"
   },
   "dependencies": {
